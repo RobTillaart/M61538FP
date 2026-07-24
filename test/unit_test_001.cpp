@@ -46,7 +46,8 @@ unittest(test_constants)
 
 unittest(test_constructor)
 {
-  M61538FP obj;
+  M61538FP hts(6, 7);
+
 }
 
 
