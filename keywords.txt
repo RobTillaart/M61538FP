@@ -12,6 +12,9 @@ setVolumeRearLeftRight	KEYWORD2
 setVolumeCenterWoofer	KEYWORD2
 setVolumeAll	KEYWORD2
 
+muteAll	KEYWORD2
+# unmuteAll	KEYWORD2
+
 setVolumeFrontLeft	KEYWORD2
 setVolumeFrontRight	KEYWORD2
 setVolumeCenter	KEYWORD2

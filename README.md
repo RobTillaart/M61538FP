@@ -20,11 +20,18 @@ Arduino library for M61538FP 6 channel audio volume processor.
 
 This library is to use the M61538FP 6 channel audio volume processor from an Arduino.
 
-The M61538FP is a 6-Channel volume IC specially designed for Home Theater Systems. 
-The library provides setting volume in pairs separate 6-Channel Translator, which can directly mix
-traditional stereo channel to simulate a 6-Channel audio output.
+The M61538FP is a 6-Channel volume IC specially designed for Home Theater Systems et al. 
+The low level protocol of the IC uses pairs of attenuation data and has no means to
+read back the set values. 
+The library solves this by caching the volume per channel, which allows to add functions
+to set individual channels (by reusing the cached value).
 
-6 channel = front left and right, centre, subwoofer and rear left and right.
+The 6 channel are named as follows 
+- front left and right, 
+- center and subwoofer 
+- rear left and rear right. (a.k.a. surround left / right).
+
+The volume can be set from 0 (silent) to 96 (full open).
 
 Instead of rear the term surround is used too.
 
@@ -73,9 +80,14 @@ Datasheet
 
 Audio
 - https://github.com/RobTillaart/PT2257 I2C 2 channel volume controller
+- https://github.com/RobTillaart/PT2258 I2C 6 channel volume controller
 - https://github.com/RobTillaart/PT2314 I2C 4 channel audio processor
 - https://github.com/RobTillaart/PT2323 I2C audio processor / selector
 - https://github.com/RobTillaart/M61538FP 6 channel volume processor
+
+Other
+- https://github.com/RobTillaart/HC4052 (multiplexer for more inputs)
+
 
 
 ## Interface
@@ -90,31 +102,36 @@ Audio
 - **void begin()** initializes IO pins 
 
 
-
-
 ### Set volume
 
-The volume can be set as attenuation from 0 (full open) to 96 (silent).
-Values above 96 are clipped.
+The volume can be set from 0 (silent) to 96 (full open).
+Values above 96 are constrained to 96.
 
-Pairs (IC can only set in pairs)
+Pairs interface as low level protocol can only set in pairs.
 
 - **void setVolumeFrontLeftRight(uint16_t left, uint16_t right)**
 - **void setVolumeRearLeftRight(uint16_t left, uint16_t right)**
 - **void setVolumeCenterWoofer(uint16_t center, uint16_t woofer)**
 
-Wrappers
+
+### Volume wrappers
 
 - **void setVolumeAll(left, right, center, woofer, rearLeft, rearRight)** idem.
-- **void muteAll()**
+One call to set them all, not simultaneously 
+- **void muteAll()** set all channels to silent.
 
-Using cached volume 
-- **void setVolumeFrontLeft(uint16_t vol)**
-- **void setVolumeFrontRight(uint16_t vol)**
-- **void setVolumeCenter(uint16_t vol)**
-- **void setVolumeWoofer(uint16_t vol)**
-- **void setVolumeRearLeft(uint16_t vol)**
-- **void setVolumeRearRight(uint16_t vol)**
+
+### Set volume per channel
+
+Using cached volume to set the "pair channel".
+
+- **void setVolumeFrontLeft(uint16_t volume)** idem.
+- **void setVolumeFrontRight(uint16_t volume)** idem.
+- **void setVolumeCenter(uint16_t volume)** idem.
+- **void setVolumeWoofer(uint16_t volume)** idem.
+- **void setVolumeRearLeft(uint16_t volume)** idem.
+- **void setVolumeRearRight(uint16_t volume)** idem.
+
 
 ### Get volume per channel
 
@@ -126,6 +143,7 @@ Returns volume from cache.
 - **uint8_t getVolumeWoofer()**
 - **uint8_t getVolumeRearLeft()**
 - **uint8_t getVolumeRearRight()**
+
 
 ## Future
 
@@ -139,11 +157,19 @@ Returns volume from cache.
 - improve error handling
 - handle power up time.
 
+
 #### Could
 
 - add examples
 - add unit tests if possible.
 - add unmuteAll (do not cache the zero value)
+- investigate latch options
+  - update all at once
+  - make the latch a parameter of sendData() 
+  - ==> more functions need the "bool latch = true" parameter?
+  - latch flag to set?
+- investigate Power on Reset (page 6 datasheet)
+  - effect on cached values!
 
 #### Wont
 
