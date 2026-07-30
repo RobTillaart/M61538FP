@@ -43,30 +43,36 @@ The library has essential 2 API's:
 - Attenuation from 0 (full open) to 96 (silent) in steps of 1 dB
 - Volume from 0% (silent) to 100% (full open) in steps of 1%.
 
-The volume uses a logarithmic scale (changed in 0.1.2) and wraps around the
-attenuation API. The latter is faster as it does skip the expensive math.
+The volume API uses a logarithmic scale (changed in 0.1.2) and wraps around the
+attenuation API.
 
-Note: Instead of rear the term surround is used too.
+Note: Instead of rear the term surround (sometimes abbrevitated to S) is used in the datasheet.
 
 Some data, check datasheet for remarks.
 
-|  feature         |  value  |
-|:-----------------|:--------|
-|  Supply voltage  | dual or single.
-|  dual voltage    |  ±7V => Check datasheet
-|  single voltage  |  10V => Check datasheet
-|  Channels        |  6
-|  Volume          |  0 .. 96 dB (1 dB steps)
-|  Low Noise       |  0.85 μVrms
-|  Low Distortion  |  0.0012 %  (0.3Vrms, 1 kHz)
+|  feature          |  value  |
+|:------------------|:--------|
+|  Supply voltage   | dual or single.
+|  dual voltage     |  ±7V => Check datasheet
+|  single voltage   |  10V => Check datasheet
+|  Channels         |  6
+|  Attenuation min  |  0 dB  == full open
+|  Attenuation max  |  96 dB == silent
+|  Low Noise        |  0.85 μVrms
+|  Low Distortion   |  0.0012 %  (0.3Vrms, 1 kHz)
 
-The library 0.1.0 is tested with hardware.
-Thanks to newarudinuser (Arduino forum).
+Note the library uses 0..96 dB instead of 0..-96dB 
 
 Feedback as always is welcome.
 
 
-## Performance
+### Tested
+
+The library 0.1.0 is tested and confirmed to work with hardware.
+Thanks to newarudinuser (Arduino forum).
+
+
+### Performance
 
 Indicative numbers of **M61538FP_performance.ino** (UNO R3).
 Other boards may give different numbers so do your own tests
@@ -217,7 +223,7 @@ Returns attenuation from cache.
 
 #### Must
 
-- strip and split the class ???
+- strip and split the API of the class ???
   - base class ATTN only
   - wrapper class for volume?
   - for now the volume part has some quirks (getters).
