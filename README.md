@@ -16,10 +16,15 @@ Arduino library for M61538FP 6 channel audio volume processor.
 
 ## Description
 
-**Experimental**
+_This library is work in progress. 
+The API might be stripped to ATTENUATION ONLY in the future. 
+The reason is that the getters for volume do not return the values set. 
+This is due to using the attenuation in the cache which has a smaller range.
+Furthermore the mapping of volume and attenuation is not linear.
+Finally as integer values are used in the cache, rounding effects the getters.
+For 0.1.x versions both API's will be kept._
 
-(This library is work in progress, the API might be stripped to ATTENUATION only
-in the future. Supporting both volume and attn seems like a bit too much.)
+**Experimental**
 
 This library is to use the M61538FP 6 channel audio volume processor from an Arduino.
 
@@ -63,21 +68,30 @@ Feedback as always is welcome.
 
 ## Performance
 
-Performance sketch output (UNO R3) with default pulse delay of 4.
+Indicative numbers of **M61538FP_performance.ino** (UNO R3).
+Other boards may give different numbers so do your own tests
+when performance is important.
 
 ```
 M61538FP_LIB_VERSION: 0.1.2
 
-SET ALL:	911.02
-SET PAIR:	303.74
-SET SINGLE:	304.63
-GET SINGLE:	0.50
+SET ALL VOL:	914.17
+SET PAIR VOL:	305.87
+SET SINGLE VOL:	305.75
+GET SINGLE VOL:	25.07
+
+MUTE ALL:	912.47
+
+SET ALL ATTN:	912.48
+SET PAIR ATTN:	305.18
+SET SINGLE ATTN:	305.25
+GET SINGLE ATTN:	0.51
 
 Done...
 ```
 
 Tweaking performance can be done by changing line ```#define PULSE_DELAY 4```.
-Datasheet states 3.2 µs as default, so set to 4 as default.
+Datasheet states 3.2 µs as default, so it is set to 4 as default.
 For boards with a slow digitalWrite() the delay can be lower.
 Use at own risk.
 
